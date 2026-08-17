@@ -1,0 +1,17 @@
+[package]
+name = "roman-strict"
+version = "0.1.0"
+edition = "2021"
+authors = ["Kenji Takahashi"]
+description = "Strict Roman numeral converter with a small CLI"
+license = "MIT"
+
+[lib]
+name = "roman_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "roman"
+path = "src/main.rs"
+
+[dependencies]
