@@ -33,3 +33,11 @@ fn rejects_out_of_range_numbers() {
     assert_eq!(to_roman(4000), Err(RomanError::OutOfRange(4000)));
     assert!(matches!(parse("MMMM"), Err(RomanError::OutOfRange(4000))));
 }
+
+#[test]
+fn round_trips_all_values() {
+    for value in 1..=3999 {
+        let numeral = to_roman(value).unwrap();
+        assert_eq!(parse(&numeral).unwrap(), value, "{numeral}");
+    }
+}
